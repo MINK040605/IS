@@ -846,7 +846,7 @@
               Siap Berkontribusi dalam Magang Perpajakan, Akuntansi &amp; Riset Kebijakan
             </h2>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Gunakan tombol salin cepat di samping untuk menyimpan informasi kontak atau kirim pesan langsung via WhatsApp untuk diskusi peluang magang dan kolaborasi profesional.
+              Gunakan tombol salin cepat di samping untuk menyimpan informasi kontak atau kirim pesan langsung melalui Gmail untuk diskusi peluang magang dan kolaborasi profesional.
             </p>
           </div>
 
@@ -876,10 +876,10 @@
                 </div>
                 <div class="truncate">
                   <p class="font-mono text-[10px] uppercase text-slate-400">Email Profesional</p>
-                  <p class="text-xs sm:text-sm font-semibold text-white truncate">ismawan.tax@gmail.com</p>
+                  <p class="text-xs sm:text-sm font-semibold text-white truncate">ismawan-2025@vokasi.unair.ac.id</p>
                 </div>
               </div>
-              <button onclick="copyText('ismawan.tax@gmail.com', 'Alamat email berhasil disalin!')" class="ml-3 shrink-0 rounded-xl border border-gold-500/30 bg-gold-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-gold-300 hover:bg-gold-500 hover:text-obsidian-950 transition-all cursor-pointer">
+              <button onclick="copyText('ismawan-2025@vokasi.unair.ac.id', 'Alamat email berhasil disalin!')" class="ml-3 shrink-0 rounded-xl border border-gold-500/30 bg-gold-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-gold-300 hover:bg-gold-500 hover:text-obsidian-950 transition-all cursor-pointer">
                 Salin
               </button>
             </div>
@@ -928,11 +928,10 @@
   <!-- Interactive Scripts -->
   <script>
     // ============================================================
-    // KONFIGURASI WHATSAPP
-    // Nomor WhatsApp dalam format internasional (diawali 62,
-    // tanpa +, spasi, atau strip).
+    // KONFIGURASI GMAIL
+    // Alamat email tujuan untuk pesan profesional.
     // ============================================================
-    const WA_NUMBER = '6281775269678';
+    const CONTACT_EMAIL = 'ismawan-2025@vokasi.unair.ac.id';
 
     // Initialize Lucide Icons
     lucide.createIcons();
@@ -1201,7 +1200,7 @@
             <button type="button" onclick="closeModal()" class="rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-white/5 cursor-pointer">Batal</button>
             <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-5 py-2.5 text-xs font-bold text-obsidian-950 hover:brightness-110 cursor-pointer">
               <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
-              <span>Kirim via WhatsApp</span>
+              <span>Kirim via Gmail</span>
             </button>
           </div>
         </form>
@@ -1211,7 +1210,7 @@
       lucide.createIcons();
     }
 
-    // Kirim pesan langsung ke WhatsApp
+    // Buka Gmail dengan pesan yang sudah disiapkan
     function handleInquirySubmit(e) {
       e.preventDefault();
       const name = document.getElementById('inq-name').value.trim();
@@ -1219,10 +1218,11 @@
       const msg = document.getElementById('inq-msg').value.trim();
 
       const formatted = `Halo Ismawan,\n\nPerkenalkan saya ${name}.\nTopik: ${topic}\n\n${msg}`;
-      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(formatted)}`;
+      const subject = `Diskusi: ${topic}`;
+      const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(formatted)}`;
 
-      window.open(waUrl, '_blank', 'noopener');
-      showToast('Membuka WhatsApp...');
+      window.open(gmailUrl, '_blank', 'noopener');
+      showToast('Membuka Gmail...');
       closeModal();
     }
 
