@@ -846,7 +846,7 @@
               Siap Berkontribusi dalam Magang Perpajakan, Akuntansi &amp; Riset Kebijakan
             </h2>
             <p class="text-sm text-slate-300 leading-relaxed">
-              Gunakan tombol salin cepat di samping untuk menyimpan informasi kontak atau kirim pesan langsung untuk diskusi peluang magang dan kolaborasi profesional.
+              Gunakan tombol salin cepat di samping untuk menyimpan informasi kontak atau kirim pesan langsung via WhatsApp untuk diskusi peluang magang dan kolaborasi profesional.
             </p>
           </div>
 
@@ -927,6 +927,13 @@
 
   <!-- Interactive Scripts -->
   <script>
+    // ============================================================
+    // KONFIGURASI WHATSAPP
+    // Ganti dengan nomor WhatsApp kamu dalam format internasional:
+    // diawali 62 (tanpa +, spasi, atau strip). Contoh: 6281234567890
+    // ============================================================
+    const WA_NUMBER = '628XXXXXXXXXX';
+
     // Initialize Lucide Icons
     lucide.createIcons();
 
@@ -948,7 +955,7 @@
         const centerY = rect.height / 2;
         const rotateX = ((y - centerY) / centerY) * -6;
         const rotateY = ((x - centerX) / centerX) * 6;
-        dossierCard.style.transform = `perspective(1000px) rotateX(rotateXdeg)rotateY({rotateY}deg)`;
+        dossierCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
       });
 
       dossierCard.addEventListener('mouseleave', () => {
@@ -1193,8 +1200,8 @@
           <div class="pt-2 flex flex-wrap items-center justify-end gap-2.5">
             <button type="button" onclick="closeModal()" class="rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-white/5 cursor-pointer">Batal</button>
             <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-5 py-2.5 text-xs font-bold text-obsidian-950 hover:brightness-110 cursor-pointer">
-              <i data-lucide="copy" class="h-3.5 w-3.5"></i>
-              <span>Siapkan &amp; Salin Pesan</span>
+              <i data-lucide="message-circle" class="h-3.5 w-3.5"></i>
+              <span>Kirim via WhatsApp</span>
             </button>
           </div>
         </form>
@@ -1204,13 +1211,18 @@
       lucide.createIcons();
     }
 
+    // Kirim pesan langsung ke WhatsApp
     function handleInquirySubmit(e) {
       e.preventDefault();
       const name = document.getElementById('inq-name').value.trim();
       const topic = document.getElementById('inq-topic').value;
       const msg = document.getElementById('inq-msg').value.trim();
+
       const formatted = `Halo Ismawan,\n\nPerkenalkan saya ${name}.\nTopik: ${topic}\n\n${msg}`;
-      copyText(formatted, 'Draf pesan siap kirim berhasil disalin ke clipboard!');
+      const waUrl = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(formatted)}`;
+
+      window.open(waUrl, '_blank', 'noopener');
+      showToast('Membuka WhatsApp...');
       closeModal();
     }
 
