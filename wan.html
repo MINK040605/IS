@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ismawan | Taxation, Fiscal Policy &amp; Executive Leadership</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans, Cormorant Garamond & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#040914',
+              900: '#060E1F',
+              850: '#0B1528',
+              800: '#101F3A',
+              700: '#182E54',
+            },
+            gold: {
+              600: '#AA821E',
+              500: '#D4AF37',
+              400: '#F3D06B',
+              300: '#F9E39B',
+              100: '#FBF5E1',
+            }
+          },
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          animation: {
+            'marquee': 'marquee 32s linear infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            marquee: {
+              '0%': { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Glassmorphism & Executive Styling */
+    body {
+      background-color: #060E1F;
+      color: #E2E8F0;
+      overflow-x: hidden;
+    }
+
+    .glass-card {
+      background: linear-gradient(145deg, rgba(16, 31, 58, 0.65) 0%, rgba(11, 21, 40, 0.85) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+    }
+
+    .glass-card-gold {
+      background: linear-gradient(145deg, rgba(24, 46, 84, 0.55) 0%, rgba(11, 21, 40, 0.9) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65), inset 0 1px 0 0 rgba(243, 208, 107, 0.15);
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F3D06B 0%, #D4AF37 50%, #AA821E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Interactive Cursor Spotlight */
+    #cursor-spotlight {
+      background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(212, 175, 55, 0.07), transparent 45%);
+    }
+
+    /* Scroll Reveal Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3D Tilt Transition */
+    #dossier-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+    }
+
+    /* Pause marquee on hover */
+    .marquee-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040914;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #182E54;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian-950 relative">
+
+  <!-- Ambient Cursor Glow Overlay -->
+  <div id="cursor-spotlight" class="pointer-events-none fixed inset-0 z-30 transition-opacity duration-300"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="flex items-center gap-3 rounded-2xl bg-obsidian-800/95 backdrop-blur-md px-5 py-3.5 text-sm font-medium text-white shadow-2xl border border-gold-500/40">
+      <div class="flex h-6 w-6 items-center justify-center rounded-full bg-gold-500/20 text-gold-400">
+        <i data-lucide="check" class="h-4 w-4"></i>
+      </div>
+      <span id="toast-message">Berhasil disalin ke clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Sticky Executive Navbar -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian-950/80 backdrop-blur-xl border-b border-white/[0.07]">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <a href="#home" class="flex items-center gap-3 group">
+        <div class="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-gold-400 via-gold-500 to-gold-600 font-sans font-extrabold text-obsidian-950 shadow-lg shadow-gold-500/20 transition-transform duration-300 group-hover:scale-105">
+          <span>IS</span>
+          <span class="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-obsidian-950 bg-emerald-400"></span>
+        </div>
+        <div>
+          <span class="block font-sans text-base sm:text-lg font-extrabold tracking-tight text-white leading-none">
+            ISMA<span class="text-gold-400">WAN</span>
+          </span>
+          <span class="block font-mono text-[10px] tracking-widest text-slate-400 uppercase mt-1">
+            Tax &amp; Fiscal Portfolio
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#bento-about" class="hover:text-gold-400 transition-colors">Profil &amp; Kompetensi</a>
+        <a href="#experience" class="hover:text-gold-400 transition-colors">Pengalaman</a>
+        <a href="#achievements" class="hover:text-gold-400 transition-colors">Prestasi &amp; Moot Court</a>
+        <a href="#education" class="hover:text-gold-400 transition-colors">Pendidikan</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openInquiryModal()" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-4 py-2.5 text-xs sm:text-sm font-bold text-obsidian-950 shadow-lg shadow-gold-500/15 hover:brightness-110 transition-all cursor-pointer">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+          <span>Terhubung</span>
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" aria-label="Buka Menu" class="inline-flex md:hidden items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2.5 text-slate-200 hover:bg-white/10">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-obsidian-950/95 backdrop-blur-xl px-4 py-4 space-y-2">
+      <a href="#bento-about" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">Profil &amp; Kompetensi</a>
+      <a href="#experience" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">Pengalaman &amp; Kepemimpinan</a>
+      <a href="#achievements" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">Prestasi &amp; Moot Court</a>
+      <a href="#education" class="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 hover:bg-white/5 hover:text-gold-400">Pendidikan</a>
+      <button onclick="openInquiryModal()" class="w-full mt-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-4 py-3 text-center text-sm font-bold text-obsidian-950">
+        Kirim Pesan / Kontak
+      </button>
+    </div>
+  </header>
+
+  <!-- 1. Asymmetric Executive Hero Section with Interactive Geometric Mesh -->
+  <section id="home" class="relative overflow-hidden border-b border-white/[0.07]">
+    <!-- Animated Geometric Fiscal Mesh Canvas -->
+    <canvas id="hero-canvas" class="pointer-events-none absolute inset-0 h-full w-full opacity-55"></canvas>
+    
+    <!-- Subtle Radial Vignette -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-obsidian-950/40 via-transparent to-obsidian-900"></div>
+
+    <div class="relative z-10 mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+        
+        <!-- Left Column: Editorial Headline & Executive Positioning -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 rounded-full border border-gold-500/30 bg-obsidian-850/80 px-4 py-1.5 backdrop-blur-md">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-gold-500"></span>
+            </span>
+            <span class="font-mono text-xs font-medium tracking-wide text-gold-300">
+              UNIVERSITAS AIRLANGGA &bull; D3 PERPAJAKAN
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="font-serif italic text-xl sm:text-2xl text-gold-400 tracking-wide">
+              Portofolio Profesional &amp; Rekam Jejak Akademik
+            </p>
+            <h1 class="font-sans text-4xl font-extrabold tracking-tight text-white sm:text-6xl lg:text-[64px] leading-[1.08]">
+              <span class="gold-gradient-text">ISMA</span>WAN
+            </h1>
+          </div>
+
+          <p class="font-sans text-base sm:text-xl font-semibold text-slate-200 leading-relaxed max-w-2xl">
+            Taxation Student &nbsp;<span class="text-gold-500">&bull;</span>&nbsp; Fiscal Policy &amp; Compliance &nbsp;<span class="text-gold-500">&bull;</span>&nbsp; Event &amp; Project Leadership
+          </p>
+
+          <p class="text-sm sm:text-base leading-relaxed text-slate-400 max-w-xl">
+            Mengintegrasikan ketajaman analisis regulasi perpajakan Indonesia (<strong class="text-slate-200">KUP, PPh, PPN &amp; Coretax</strong>), riset kebijakan fiskal daerah, serta kepemimpinan proyek berskala nasional dan internasional.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5 pt-2">
+            <a href="#bento-about" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-6 py-3.5 text-sm font-bold text-obsidian-950 shadow-xl shadow-gold-500/20 hover:brightness-110 transition-all">
+              <span>Eksplorasi Profil</span>
+              <i data-lucide="arrow-down-right" class="h-4 w-4"></i>
+            </a>
+            <a href="#achievements" class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-6 py-3.5 text-sm font-semibold text-white backdrop-blur-md hover:border-gold-500/40 hover:bg-white/[0.08] transition-all">
+              <i data-lucide="award" class="h-4 w-4 text-gold-400"></i>
+              <span>Prestasi &amp; Moot Court</span>
+            </a>
+            <button onclick="copyProfileSummary()" class="inline-flex items-center gap-2 rounded-xl border border-gold-500/30 bg-obsidian-850/90 px-4 py-3.5 text-sm font-medium text-gold-300 hover:bg-obsidian-800 transition-all cursor-pointer" title="Salin Ringkasan Profil">
+              <i data-lucide="copy" class="h-4 w-4"></i>
+              <span class="hidden sm:inline">Salin Ringkasan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive 3D-Tilt Executive Tax & Fiscal Dossier Card -->
+        <div class="lg:col-span-5 perspective-1000">
+          <div id="dossier-card" class="glass-card-gold rounded-3xl p-6 sm:p-7 relative overflow-hidden animate-float">
+            <!-- Decorative Corner Accent -->
+            <div class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-gold-500/15 blur-2xl"></div>
+            
+            <!-- Dossier Header -->
+            <div class="flex items-center justify-between border-b border-white/10 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-400/20 to-gold-600/10 border border-gold-500/30 text-gold-400">
+                  <i data-lucide="shield-check" class="h-6 w-6"></i>
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-gold-400 block">
+                    EXECUTIVE DOSSIER // 2026
+                  </span>
+                  <h2 class="font-sans text-base font-bold text-white">Sorotan Rekam Jejak</h2>
+                </div>
+              </div>
+              <span class="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-300">
+                ACTIVE
+              </span>
+            </div>
+
+            <!-- Live Metrics Bento inside Dossier -->
+            <div class="mt-5 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl border border-white/10 bg-obsidian-950/60 p-4 hover:border-gold-500/40 transition-colors">
+                <div class="flex items-center justify-between text-gold-400 mb-1.5">
+                  <i data-lucide="medal" class="h-4 w-4"></i>
+                  <span class="font-mono text-[10px] text-slate-400">INTL</span>
+                </div>
+                <p class="font-serif text-2xl font-bold text-white leading-none">Silver Award</p>
+                <p class="text-xs text-slate-400 mt-1.5">iASI 2026 &bull; UiTM Malaysia</p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-obsidian-950/60 p-4 hover:border-gold-500/40 transition-colors">
+                <div class="flex items-center justify-between text-gold-400 mb-1.5">
+                  <i data-lucide="trophy" class="h-4 w-4"></i>
+                  <span class="font-mono text-[10px] text-slate-400">NATL</span>
+                </div>
+                <p class="font-serif text-2xl font-bold text-white leading-none">Top 5 Finalist</p>
+                <p class="text-xs text-slate-400 mt-1.5">LCC Perpajakan IKPI</p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-obsidian-950/60 p-4 hover:border-gold-500/40 transition-colors">
+                <div class="flex items-center justify-between text-gold-400 mb-1.5">
+                  <i data-lucide="file-spreadsheet" class="h-4 w-4"></i>
+                  <span class="font-mono text-[10px] text-slate-400">RESEARCH</span>
+                </div>
+                <p class="font-mono text-xl font-bold text-gold-300 leading-none">Sidoarjo</p>
+                <p class="text-xs text-slate-400 mt-1.5">Riset Insentif Pajak Air Tanah</p>
+              </div>
+
+              <div class="rounded-2xl border border-white/10 bg-obsidian-950/60 p-4 hover:border-gold-500/40 transition-colors">
+                <div class="flex items-center justify-between text-gold-400 mb-1.5">
+                  <i data-lucide="users" class="h-4 w-4"></i>
+                  <span class="font-mono text-[10px] text-slate-400">LEADERSHIP</span>
+                </div>
+                <p class="font-mono text-xl font-bold text-gold-300 leading-none">3+ Roles</p>
+                <p class="text-xs text-slate-400 mt-1.5">HIMA &bull; BEM UNAIR &bull; HIMALAYA</p>
+              </div>
+            </div>
+
+            <!-- Dossier Footer Bar -->
+            <div class="mt-5 flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3 text-xs">
+              <div class="flex items-center gap-2 text-slate-300">
+                <i data-lucide="map-pin" class="h-3.5 w-3.5 text-gold-400"></i>
+                <span>Surabaya, Jawa Timur</span>
+              </div>
+              <span class="font-mono text-[11px] text-gold-400">A.Md.M. Candidate</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Infinite Scrolling Credential & Focus Ticker -->
+    <div class="marquee-wrapper relative border-t border-white/[0.08] bg-obsidian-950/90 py-3.5 overflow-hidden">
+      <div class="flex w-max animate-marquee items-center gap-8 text-xs font-mono uppercase tracking-widest text-slate-300">
+        <!-- First Set -->
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Indonesian Taxation (KUP &bull; PPh &bull; PPN)</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Coretax Reporting System</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Regional Fiscal Policy Research</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Tax Dispute Moot Court (PKN STAN)</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Event &amp; Project Management</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Universitas Airlangga</span>
+        <!-- Duplicate Set for Seamless Loop -->
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Indonesian Taxation (KUP &bull; PPh &bull; PPN)</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Coretax Reporting System</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Regional Fiscal Policy Research</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Tax Dispute Moot Court (PKN STAN)</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Event &amp; Project Management</span>
+        <span class="flex items-center gap-3"><span class="h-1.5 w-1.5 rounded-full bg-gold-500"></span> Universitas Airlangga</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Asymmetric Bento Grid: About, Research Spotlight & Core Competencies -->
+  <section id="bento-about" class="py-20 sm:py-24 relative">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <!-- Section Heading -->
+      <div class="reveal max-w-2xl mb-12">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gold-400">
+          01 // PROFIL &amp; KOMPETENSI INTI
+        </span>
+        <h2 class="font-sans text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+          Keahlian Fiskal, Riset Empiris &amp; <span class="font-serif italic font-semibold text-gold-400">Tata Kelola Organisasi</span>
+        </h2>
+      </div>
+
+      <!-- Bento Grid Layout -->
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-12">
+        
+        <!-- Bento 1: Academic & Executive Narrative (7 Cols) -->
+        <div class="reveal glass-card rounded-3xl p-7 sm:p-8 md:col-span-7 flex flex-col justify-between hover:border-gold-500/30 transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center gap-2 rounded-xl bg-gold-500/10 border border-gold-500/25 px-3 py-1 font-mono text-xs text-gold-300">
+                <i data-lucide="graduation-cap" class="h-3.5 w-3.5"></i> D3 PERPAJAKAN UNAIR
+              </span>
+              <span class="font-mono text-xs text-slate-400">SURABAYA, ID</span>
+            </div>
+            <h3 class="font-sans text-xl sm:text-2xl font-bold text-white mb-4">
+              Membangun Ketelitian Fiskal &amp; Kesiapan Praktik Perpajakan Modern
+            </h3>
+            <p class="text-sm sm:text-base leading-relaxed text-slate-300 mb-4">
+              Sebagai mahasiswa <strong class="text-white">D3 Perpajakan (calon Ahli Madya Tax Management / A.Md.M.) di Universitas Airlangga</strong>, saya berfokus pada penguasaan regulasi perpajakan domestik, kepatuhan <strong class="text-gold-300">PPh &amp; PPN</strong>, rekonsiliasi fiskal, serta transformasi administrasi pajak digital melalui sistem <strong class="text-gold-300">Coretax</strong>.
+            </p>
+            <p class="text-sm leading-relaxed text-slate-400">
+              Kombinasi pengalaman riset kebijakan pajak daerah, kompetisi sengketa pajak tingkat nasional, dan koordinasi program kerja lintas organisasi membentuk ketangguhan analitis sekaligus komunikasi profesional saya.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-white/10 grid grid-cols-3 gap-3 text-center">
+            <div class="rounded-2xl bg-obsidian-950/60 p-3 border border-white/5">
+              <p class="font-mono text-base sm:text-lg font-bold text-gold-400">KUP &amp; PPh</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Kepatuhan &amp; Hitung</p>
+            </div>
+            <div class="rounded-2xl bg-obsidian-950/60 p-3 border border-white/5">
+              <p class="font-mono text-base sm:text-lg font-bold text-gold-400">Coretax</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Administrasi Digital</p>
+            </div>
+            <div class="rounded-2xl bg-obsidian-950/60 p-3 border border-white/5">
+              <p class="font-mono text-base sm:text-lg font-bold text-gold-400">Litigasi</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Analisis Sengketa</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 2: Research Spotlight - Sidoarjo Groundwater Tax (5 Cols) -->
+        <div class="reveal glass-card-gold rounded-3xl p-7 sm:p-8 md:col-span-5 flex flex-col justify-between relative overflow-hidden">
+          <div class="pointer-events-none absolute -bottom-10 -right-10 h-40 w-40 rounded-full bg-gold-500/10 blur-2xl"></div>
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="inline-flex items-center gap-2 rounded-xl bg-gold-500 text-obsidian-950 px-3 py-1 font-mono text-xs font-bold">
+                <i data-lucide="microscope" class="h-3.5 w-3.5"></i> RESEARCH SPOTLIGHT
+              </span>
+              <span class="font-mono text-xs text-gold-300">2026</span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-[26px] font-bold text-white leading-snug mb-3">
+              Evaluasi Insentif Fiskal Pajak Air Tanah Kabupaten Sidoarjo
+            </h3>
+            <p class="text-sm leading-relaxed text-slate-300 mb-4">
+              Berperan sebagai <strong class="text-white">Asisten Peneliti Dosen Perpajakan UNAIR</strong> dalam studi empiris metode campuran (<em>mixed-methods</em>) untuk mengukur efektivitas kebijakan insentif pajak daerah tahun anggaran 2026.
+            </p>
+          </div>
+
+          <div class="space-y-2.5 pt-4 border-t border-gold-500/20 text-xs text-slate-300">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="check-circle-2" class="h-4 w-4 text-gold-400 shrink-0"></i>
+              <span>Pengolahan data kepatuhan &amp; penerimaan pajak daerah</span>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="check-circle-2" class="h-4 w-4 text-gold-400 shrink-0"></i>
+              <span>Penyusunan draf manuskrip ilmiah &amp; rekomendasi kebijakan</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento 3: Technical & Taxation Stack (6 Cols) -->
+        <div class="reveal glass-card rounded-3xl p-7 sm:p-8 md:col-span-6 hover:border-gold-500/30 transition-all">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-obsidian-800 border border-gold-500/30 text-gold-400">
+              <i data-lucide="calculator" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="font-sans text-lg font-bold text-white">Technical &amp; Taxation Stack</h3>
+              <p class="text-xs text-slate-400">Kompetensi Perpajakan, Akuntansi &amp; Hukum Pajak</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-xl border border-gold-500/25 bg-gold-500/10 px-3.5 py-2 text-xs font-semibold text-gold-300">Tax Compliance (KUP, PPh, PPN)</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Coretax System</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Fiscal Reconciliation</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Tax Accounting</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Legal &amp; Dispute Drafting</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Regional Tax Policy</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Microsoft Excel</span>
+          </div>
+        </div>
+
+        <!-- Bento 4: Leadership & Operations Philosophy (6 Cols) -->
+        <div class="reveal glass-card rounded-3xl p-7 sm:p-8 md:col-span-6 hover:border-gold-500/30 transition-all">
+          <div class="flex items-center gap-3.5 mb-5">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-obsidian-950 shadow-md">
+              <i data-lucide="compass" class="h-5 w-5"></i>
+            </div>
+            <div>
+              <h3 class="font-sans text-lg font-bold text-white">Leadership &amp; Execution Stack</h3>
+              <p class="text-xs text-slate-400">Manajemen Acara, SOP &amp; Koordinasi Pemangku Kepentingan</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <span class="rounded-xl border border-gold-500/25 bg-gold-500/10 px-3.5 py-2 text-xs font-semibold text-gold-300">Event &amp; Program Directing</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">TOR &amp; SOP Drafting</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Judge &amp; Speaker Relations</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Public Speaking &amp; MC</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Tenant &amp; LO Coordination</span>
+            <span class="rounded-xl border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-slate-200">Quantitative Tutoring</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Interactive Experience & Organizational Leadership Timeline -->
+  <section id="experience" class="py-20 sm:py-24 bg-obsidian-950/60 border-y border-white/[0.07]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      
+      <!-- Header & Filter Tabs -->
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gold-400">
+            02 // REKAM JEJAK &amp; KEPEMIMPINAN
+          </span>
+          <h2 class="font-sans text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+            Pengalaman Organisasi, Riset &amp; <span class="font-serif italic font-semibold text-gold-400">Edukasi</span>
+          </h2>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="inline-flex flex-wrap rounded-2xl border border-white/10 bg-obsidian-850/90 p-1.5 gap-1" role="tablist">
+          <button onclick="filterExperience('all')" data-filter="all" class="exp-tab rounded-xl px-4 py-2 text-xs sm:text-sm font-bold bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 shadow transition-all cursor-pointer">
+            Semua (5)
+          </button>
+          <button onclick="filterExperience('org')" data-filter="org" class="exp-tab rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+            Organisasi &amp; Kepemimpinan
+          </button>
+          <button onclick="filterExperience('research')" data-filter="research" class="exp-tab rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+            Riset &amp; Pengajaran
+          </button>
+        </div>
+      </div>
+
+      <!-- Vertical Glowing Timeline -->
+      <div class="relative space-y-6 before:absolute before:inset-y-2 before:left-5 before:w-0.5 before:bg-gradient-to-b before:from-gold-500 before:via-gold-500/40 before:to-white/10 md:before:left-8">
+
+        <!-- Card 1: Research Assistant Sidoarjo -->
+        <article data-category="research" class="exp-card reveal relative pl-12 md:pl-20">
+          <div class="absolute left-3 md:left-6 top-7 flex h-5 w-5 items-center justify-center rounded-full bg-gold-500 ring-4 ring-obsidian-900 shadow-[0_0_15px_rgba(212,175,55,0.6)]"></div>
+          <div class="glass-card-gold rounded-3xl p-6 sm:p-7 transition-all hover:border-gold-400/50">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-white/10">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="rounded-lg bg-gold-500/15 border border-gold-500/30 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-gold-300">
+                    REGIONAL TAX RESEARCH
+                  </span>
+                  <span class="font-mono text-xs text-slate-400">Sidoarjo, Jawa Timur</span>
+                </div>
+                <h3 class="font-sans text-lg sm:text-xl font-bold text-white">Research Assistant &ndash; Regional Tax Policy Project</h3>
+                <p class="text-sm font-medium text-gold-400 mt-0.5">Universitas Airlangga</p>
+              </div>
+              <span class="inline-flex items-center self-start rounded-xl border border-white/10 bg-obsidian-950/70 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300">
+                Sep 2026
+              </span>
+            </div>
+            <ul class="mt-4 space-y-2.5 text-sm text-slate-300 list-disc pl-5 marker:text-gold-400">
+              <li>Membantu dosen Perpajakan dalam studi empiris metode campuran (<em>mixed-methods</em>) mengevaluasi efektivitas insentif fiskal <strong class="text-white">Pajak Air Tanah</strong> di Kabupaten Sidoarjo untuk tahun anggaran 2026.</li>
+              <li>Mengumpulkan, mengorganisasi, dan menganalisis indikator kepatuhan wajib pajak daerah guna mendukung penyusunan manuskrip ilmiah dan rekomendasi kebijakan fiskal.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 2: BEM Universitas Airlangga -->
+        <article data-category="org" class="exp-card reveal relative pl-12 md:pl-20">
+          <div class="absolute left-3 md:left-6 top-7 flex h-5 w-5 items-center justify-center rounded-full bg-obsidian-800 border-2 border-gold-400 ring-4 ring-obsidian-900"></div>
+          <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all hover:border-gold-500/35">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-white/10">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="rounded-lg bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-gold-300">
+                    UNIVERSITY EXECUTIVE BOARD
+                  </span>
+                  <span class="font-mono text-xs text-slate-400">Surabaya</span>
+                </div>
+                <h3 class="font-sans text-lg sm:text-xl font-bold text-white">Staff Kementerian Ekonomi Digital &amp; Produk Kreatif</h3>
+                <p class="text-sm font-medium text-gold-400 mt-0.5">Badan Eksekutif Mahasiswa (BEM) Universitas Airlangga</p>
+              </div>
+              <span class="inline-flex items-center self-start rounded-xl border border-white/10 bg-obsidian-950/70 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300">
+                2026
+              </span>
+            </div>
+            <p class="mt-4 text-sm text-slate-300">
+              Mendorong ekosistem kewirausahaan mahasiswa dan ekonomi kreatif tingkat universitas melalui kepemimpinan strategis pada tiga agenda utama:
+            </p>
+            <ul class="mt-3 space-y-2.5 text-sm text-slate-300 list-disc pl-5 marker:text-gold-400">
+              <li><strong class="text-white">Koordinator Divisi Acara &ndash; Airlangga Business Forum (ABF):</strong> Memimpin divisi acara kompetisi <em>business plan</em> nasional, menyusun <em>Terms of Reference (TOR)</em> juri/narasumber, serta mengawasi sistem penjurian bertahap.</li>
+              <li><strong class="text-white">Koordinator Acara &ndash; Airlangga Global Economic Forum (AGEF):</strong> Mengarahkan alur <em>rundown</em>, tata kelola panggung, dan koordinasi pembicara pada seminar ekonomi berskala nasional.</li>
+              <li><strong class="text-white">Liaison Officer (LO) Coordinator &ndash; Pop Up Mart 2026 (Okt 2026):</strong> Mengoordinasikan tim LO untuk bazar kewirausahaan 4 hari di Amphitheater Kampus B UNAIR, mengelola komunikasi <em>tenant</em> dan operasional lapangan.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 3: HIMA D3 Perpajakan -->
+        <article data-category="org" class="exp-card reveal relative pl-12 md:pl-20">
+          <div class="absolute left-3 md:left-6 top-7 flex h-5 w-5 items-center justify-center rounded-full bg-obsidian-800 border-2 border-gold-400 ring-4 ring-obsidian-900"></div>
+          <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all hover:border-gold-500/35">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-white/10">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="rounded-lg bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-gold-300">
+                    ACADEMIC &amp; SCIENTIFIC DEPT
+                  </span>
+                  <span class="font-mono text-xs text-slate-400">Fakultas Vokasi UNAIR</span>
+                </div>
+                <h3 class="font-sans text-lg sm:text-xl font-bold text-white">Staff Departemen Keilmuan &ndash; HIMA D3 Perpajakan</h3>
+                <p class="text-sm font-medium text-gold-400 mt-0.5">Universitas Airlangga</p>
+              </div>
+              <span class="inline-flex items-center self-start rounded-xl border border-white/10 bg-obsidian-950/70 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300">
+                2026
+              </span>
+            </div>
+            <p class="mt-4 text-sm text-slate-300">
+              Menggerakkan program pengembangan akademik, literasi pajak publik, dan kesiapan kompetisi mahasiswa melalui empat program kerja inti:
+            </p>
+            <ul class="mt-3 space-y-2.5 text-sm text-slate-300 list-disc pl-5 marker:text-gold-400">
+              <li><strong class="text-white">Security Coordinator &ndash; Tax Goes to School (Sep 2026):</strong> Memimpin protokol keamanan, ketertiban venue, dan mobilisasi siswa pada edukasi literasi pajak tingkat SMA.</li>
+              <li><strong class="text-white">Master of Ceremonies (MC) &ndash; Tax Employment Visit (Sep 2026):</strong> Memandu seminar persiapan karier bertema <em>&ldquo;Sustainable Growth: How to Survive the Era of Instant Trends&rdquo;</em> bersama praktisi industri.</li>
+              <li><strong class="text-white">Committee Member &ndash; Tax Dev (Mei 2026):</strong> Berkontribusi dalam pengabdian masyarakat yang memberikan edukasi pajak dasar dan literasi keuangan warga.</li>
+              <li><strong class="text-white">PDD Staff &ndash; Tax Cup (Okt&ndash;Nov 2026):</strong> Menangani fotografi profesional dan dokumentasi visual turnamen olahraga &amp; seni lintas venue (GOR UNESA &amp; Jawa Pos Arena).</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 4: HIMALAYA -->
+        <article data-category="org" class="exp-card reveal relative pl-12 md:pl-20">
+          <div class="absolute left-3 md:left-6 top-7 flex h-5 w-5 items-center justify-center rounded-full bg-obsidian-800 border-2 border-slate-500 ring-4 ring-obsidian-900"></div>
+          <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all hover:border-gold-500/35">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-white/10">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="rounded-lg bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-300">
+                    REGIONAL STUDENT ORG
+                  </span>
+                  <span class="font-mono text-xs text-slate-400">Surabaya</span>
+                </div>
+                <h3 class="font-sans text-lg sm:text-xl font-bold text-white">Staff Departemen Keolahragaan &ndash; HIMALAYA</h3>
+                <p class="text-sm font-medium text-gold-400 mt-0.5">Himpunan Mahasiswa Lombok Surabaya</p>
+              </div>
+              <span class="inline-flex items-center self-start rounded-xl border border-white/10 bg-obsidian-950/70 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300">
+                2026
+              </span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-300 list-disc pl-5 marker:text-gold-400">
+              <li>Merancang dan mengoordinasikan program keolahragaan untuk mempererat solidaritas mahasiswa asal Lombok di Surabaya.</li>
+              <li>Mengelola logistik turnamen internal serta kolaborasi olahraga antar-organisasi mahasiswa daerah.</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Card 5: Paid Academic & Numeracy Tutor -->
+        <article data-category="research" class="exp-card reveal relative pl-12 md:pl-20">
+          <div class="absolute left-3 md:left-6 top-7 flex h-5 w-5 items-center justify-center rounded-full bg-obsidian-800 border-2 border-slate-500 ring-4 ring-obsidian-900"></div>
+          <div class="glass-card rounded-3xl p-6 sm:p-7 transition-all hover:border-gold-500/35">
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-white/10">
+              <div>
+                <div class="flex flex-wrap items-center gap-2 mb-2">
+                  <span class="rounded-lg bg-white/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-300">
+                    PART-TIME TUTORING
+                  </span>
+                  <span class="font-mono text-xs text-slate-400">Lombok Tengah, NTB</span>
+                </div>
+                <h3 class="font-sans text-lg sm:text-xl font-bold text-white">Part-Time Academic &amp; Numeracy Tutor</h3>
+                <p class="text-sm font-medium text-gold-400 mt-0.5">SMA Negeri 1 Praya</p>
+              </div>
+              <span class="inline-flex items-center self-start rounded-xl border border-white/10 bg-obsidian-950/70 px-3.5 py-1.5 font-mono text-xs font-medium text-slate-300">
+                2024
+              </span>
+            </div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-300 list-disc pl-5 marker:text-gold-400">
+              <li>Dipercaya oleh guru mata pelajaran sebagai <strong class="text-white">Tutor Sebaya</strong> pada <em>Program Matrikulasi Numerasi Dasar Kelas X</em> (29 Agustus &ndash; 16 Oktober 2024, Sertifikat No. 421.3/241/SMA/2024), menyederhanakan konsep kuantitatif bagi siswa baru.</li>
+              <li>Mengajar bimbingan belajar rutin mingguan untuk siswa Sekolah Dasar (SD) dengan pendekatan terstruktur dan komunikatif.</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Honors, Awards & Moot Court Showcase -->
+  <section id="achievements" class="py-20 sm:py-24 relative">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="max-w-2xl">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gold-400">
+            03 // PENGHARGAAN &amp; STUDI KASUS LITIGASI
+          </span>
+          <h2 class="font-sans text-3xl sm:text-4xl font-extrabold text-white mt-2 tracking-tight">
+            Prestasi Kompetisi &amp; <span class="font-serif italic font-semibold text-gold-400">Tax Moot Court</span>
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm text-slate-400 flex items-center gap-2">
+          <i data-lucide="mouse-pointer-click" class="h-4 w-4 text-gold-400"></i>
+          <span>Klik kartu untuk membuka detail sertifikat &amp; peran</span>
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        
+        <!-- Award 1: Silver Award UiTM Malaysia -->
+        <div onclick="openDetailModal('uitm')" class="reveal glass-card-gold group cursor-pointer rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-400">
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-3 py-1 font-mono text-xs font-bold text-obsidian-950 shadow">
+              <i data-lucide="medal" class="h-3.5 w-3.5"></i> SILVER AWARD &bull; INTL
+            </span>
+            <span class="font-mono text-xs text-gold-300">27 Nov 2026</span>
+          </div>
+
+          <h3 class="font-sans text-xl font-bold text-white mt-5 group-hover:text-gold-300 transition-colors">
+            International AccounTech Spark Innovathon (iASI) 2026
+          </h3>
+          <p class="text-xs sm:text-sm font-medium text-gold-400/90 mt-1">
+            Faculty of Accountancy, Universiti Teknologi MARA (UiTM) Perlis Branch, Malaysia
+          </p>
+          <p class="text-sm text-slate-300 mt-3.5 leading-relaxed">
+            Meraih medali perak (<em>Silver Award</em>) dalam kompetisi inovasi akuntansi dan teknologi lintas negara sebagai bagian dari <strong class="text-white">LEAD@ACCOUNTING 2026 Programme</strong>.
+          </p>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono font-semibold text-gold-400">
+            <span>INSPECT CREDENTIAL</span>
+            <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+          </div>
+        </div>
+
+        <!-- Award 2: IKPI Best of Five -->
+        <div onclick="openDetailModal('ikpi')" class="reveal glass-card group cursor-pointer rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/40">
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-gold-500/30 bg-gold-500/10 px-3 py-1 font-mono text-xs font-bold text-gold-300">
+              <i data-lucide="trophy" class="h-3.5 w-3.5"></i> BEST OF FIVE &bull; NATIONAL
+            </span>
+            <span class="font-mono text-xs text-slate-400">Agu 2026</span>
+          </div>
+
+          <h3 class="font-sans text-xl font-bold text-white mt-5 group-hover:text-gold-300 transition-colors">
+            Lomba Cerdas Cermat Perpajakan Perguruan Tinggi se-Indonesia
+          </h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-400 mt-1">
+            Ikatan Konsultan Pajak Indonesia (IKPI) &ndash; HUT ke-61 IKPI
+          </p>
+          <p class="text-sm text-slate-300 mt-3.5 leading-relaxed">
+            Menembus jajaran 5 besar nasional (<em>Best of Five</em>) dalam kompetisi ketangkasan regulasi perpajakan Indonesia dan perhitungan fiskal antar-perguruan tinggi.
+          </p>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono font-semibold text-gold-400">
+            <span>INSPECT CREDENTIAL</span>
+            <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+          </div>
+        </div>
+
+        <!-- Award 3: OFTCS Finalist -->
+        <div onclick="openDetailModal('oftcs')" class="reveal glass-card group cursor-pointer rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/40">
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs font-bold text-slate-200">
+              <i data-lucide="star" class="h-3.5 w-3.5 text-gold-400"></i> FINALIST &bull; REGIONAL
+            </span>
+            <span class="font-mono text-xs text-slate-400">2026</span>
+          </div>
+
+          <h3 class="font-sans text-xl font-bold text-white mt-5 group-hover:text-gold-300 transition-colors">
+            Olimpiade Forum Tax Center Surabaya (OFTCS) 2026
+          </h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-400 mt-1">
+            Kanwil DJP Jawa Timur I, IKPI &amp; Forum Tax Center Surabaya
+          </p>
+          <p class="text-sm text-slate-300 mt-3.5 leading-relaxed">
+            Lolos sebagai finalis mewakili Universitas Airlangga (<strong class="text-white">Tim Calon BKP</strong>) dalam olimpiade perpajakan yang diselenggarakan bersama Kanwil DJP Jawa Timur I.
+          </p>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono font-semibold text-gold-400">
+            <span>INSPECT CREDENTIAL</span>
+            <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+          </div>
+        </div>
+
+        <!-- Project 4: PKN STAN Moot Court -->
+        <div onclick="openDetailModal('mootcourt')" class="reveal glass-card group cursor-pointer rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:border-gold-500/40">
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-1 font-mono text-xs font-bold text-slate-200">
+              <i data-lucide="scale" class="h-3.5 w-3.5 text-gold-400"></i> MOOT COURT SIMULATION
+            </span>
+            <span class="font-mono text-xs text-slate-400">13 Jul 2026</span>
+          </div>
+
+          <h3 class="font-sans text-xl font-bold text-white mt-5 group-hover:text-gold-300 transition-colors">
+            Indonesian Tax Dispute Moot Court Competition (IMTAX) 2026
+          </h3>
+          <p class="text-xs sm:text-sm font-medium text-slate-400 mt-1">
+            Politeknik Keuangan Negara STAN (PKN STAN) &bull; Tangerang Selatan
+          </p>
+          <p class="text-sm text-slate-300 mt-3.5 leading-relaxed">
+            Mewakili Universitas Airlangga dalam simulasi persidangan sengketa pajak formal, menyusun berkas hukum pajak, dan menyampaikan argumentasi lisan di hadapan majelis praktisi.
+          </p>
+
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono font-semibold text-gold-400">
+            <span>INSPECT CASE STUDY</span>
+            <i data-lucide="arrow-up-right" class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Education Section -->
+  <section id="education" class="py-16 sm:py-20 bg-obsidian-950/50 border-t border-white/[0.07]">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div class="reveal mb-10">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gold-400">
+          04 // LATAR BELAKANG AKADEMIK
+        </span>
+        <h2 class="font-sans text-3xl font-extrabold text-white mt-2 tracking-tight">
+          Pendidikan Tinggi
+        </h2>
+      </div>
+
+      <div class="reveal glass-card rounded-3xl p-7 sm:p-9">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-5 pb-6 border-b border-white/10">
+          <div class="flex items-start gap-4">
+            <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 font-sans text-lg font-extrabold text-obsidian-950 shadow-lg">
+              UA
+            </div>
+            <div>
+              <h3 class="font-sans text-xl sm:text-2xl font-bold text-white">Universitas Airlangga</h3>
+              <p class="text-sm sm:text-base font-semibold text-gold-400 mt-0.5">
+                Diploma Tiga (D3) Perpajakan &ndash; Calon Ahli Madya Tax Management (A.Md.M.)
+              </p>
+              <p class="font-mono text-xs text-slate-400 mt-1">Fakultas Vokasi &bull; Surabaya, Jawa Timur</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center self-start rounded-xl border border-gold-500/30 bg-gold-500/10 px-4 py-1.5 font-mono text-xs font-semibold text-gold-300">
+            ACTIVE STUDENT
+          </span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 text-sm text-slate-300">
+          <div class="rounded-2xl bg-obsidian-950/50 p-5 border border-white/5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-400 mb-2">Kurikulum &amp; Fokus Teknis</p>
+            <p class="leading-relaxed text-slate-300">
+              Ketentuan Umum dan Tata Cara Perpajakan (KUP), Pajak Penghasilan (PPh Pasal 21/22/23/26, Badan &amp; Orang Pribadi), Pajak Pertambahan Nilai (PPN &amp; PPnBM), Akuntansi Perpajakan, Rekonsiliasi Fiskal, serta Praktik Pelaporan Coretax.
+            </p>
+          </div>
+          <div class="rounded-2xl bg-obsidian-950/50 p-5 border border-white/5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-gold-400 mb-2">Keterlibatan Kampus &amp; Komunitas</p>
+            <p class="leading-relaxed text-slate-300">
+              Staff Departemen Keilmuan HIMA D3 Perpajakan, Staff Kementerian Ekonomi Digital dan Produk Kreatif BEM Universitas Airlangga, serta Staff Departemen Keolahragaan HIMALAYA.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Executive Contact & Quick-Copy Footer -->
+  <footer id="contact" class="bg-obsidian-950 border-t border-white/10">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="reveal glass-card-gold rounded-3xl p-7 sm:p-10">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+          
+          <div class="lg:col-span-7 space-y-3">
+            <span class="font-mono text-xs font-semibold uppercase tracking-widest text-gold-400">
+              05 // TERHUBUNG &amp; KOLABORASI
+            </span>
+            <h2 class="font-sans text-2xl sm:text-3xl font-extrabold text-white">
+              Siap Berkontribusi dalam Magang Perpajakan, Akuntansi &amp; Riset Kebijakan
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Gunakan tombol salin cepat di samping untuk menyimpan informasi kontak atau kirim pesan langsung untuk diskusi peluang magang dan kolaborasi profesional.
+            </p>
+          </div>
+
+          <!-- Quick-Copy Contact Tiles -->
+          <div class="lg:col-span-5 space-y-3">
+            <!-- LinkedIn Copy Tile -->
+            <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-obsidian-950/75 px-4 py-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+                  <i data-lucide="linkedin" class="h-4 w-4"></i>
+                </div>
+                <div class="truncate">
+                  <p class="font-mono text-[10px] uppercase text-slate-400">LinkedIn Profile</p>
+                  <p class="text-xs sm:text-sm font-semibold text-white truncate">linkedin.com/in/ismawan-unair</p>
+                </div>
+              </div>
+              <button onclick="copyText('https://www.linkedin.com/in/ismawan-unair', 'URL LinkedIn berhasil disalin!')" class="ml-3 shrink-0 rounded-xl border border-gold-500/30 bg-gold-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-gold-300 hover:bg-gold-500 hover:text-obsidian-950 transition-all cursor-pointer">
+                Salin
+              </button>
+            </div>
+
+            <!-- Email Copy Tile -->
+            <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-obsidian-950/75 px-4 py-3">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gold-500/15 text-gold-400">
+                  <i data-lucide="mail" class="h-4 w-4"></i>
+                </div>
+                <div class="truncate">
+                  <p class="font-mono text-[10px] uppercase text-slate-400">Email Profesional</p>
+                  <p class="text-xs sm:text-sm font-semibold text-white truncate">ismawan.tax@gmail.com</p>
+                </div>
+              </div>
+              <button onclick="copyText('ismawan.tax@gmail.com', 'Alamat email berhasil disalin!')" class="ml-3 shrink-0 rounded-xl border border-gold-500/30 bg-gold-500/10 px-3 py-1.5 font-mono text-xs font-semibold text-gold-300 hover:bg-gold-500 hover:text-obsidian-950 transition-all cursor-pointer">
+                Salin
+              </button>
+            </div>
+
+            <!-- Location & Inquiry Trigger -->
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+              <div class="flex-1 flex items-center gap-2.5 rounded-2xl border border-white/10 bg-obsidian-950/75 px-4 py-3 text-xs text-slate-300">
+                <i data-lucide="map-pin" class="h-4 w-4 text-gold-400 shrink-0"></i>
+                <span>Surabaya, Jawa Timur, Indonesia</span>
+              </div>
+              <button onclick="openInquiryModal()" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-500 px-5 py-3 text-xs sm:text-sm font-bold text-obsidian-950 shadow-lg hover:brightness-110 transition-all cursor-pointer">
+                <i data-lucide="message-square" class="h-4 w-4"></i>
+                <span>Kirim Pesan</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+        <p>&copy; 2026 ISMAWAN &bull; UNIVERSITAS AIRLANGGA.</p>
+        <p>TAXATION &bull; FISCAL POLICY &bull; LEADERSHIP</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Modal Drawer (Credentials & Inquiry Preview) -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-obsidian-950/85 p-4 backdrop-blur-md">
+    <div class="glass-card-gold relative w-full max-w-lg rounded-3xl p-6 sm:p-8 text-slate-200 shadow-2xl transform transition-all">
+      <button onclick="closeModal()" aria-label="Tutup Modal" class="absolute right-5 top-5 rounded-xl border border-white/10 bg-white/5 p-2 text-slate-400 hover:bg-white/10 hover:text-white transition-colors cursor-pointer">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+
+      <div id="modal-badge" class="inline-flex items-center gap-1.5 rounded-lg bg-gold-500/15 border border-gold-500/30 px-3 py-1 font-mono text-[11px] font-bold text-gold-300 mb-3">
+        DETAIL
+      </div>
+      <h3 id="modal-title" class="font-sans text-xl sm:text-2xl font-bold text-white pr-8"></h3>
+      <p id="modal-subtitle" class="text-sm font-medium text-gold-400 mt-1"></p>
+      <p id="modal-meta" class="font-mono text-xs text-slate-400 mt-1"></p>
+
+      <div id="modal-content" class="mt-5 border-t border-white/10 pt-5 text-sm leading-relaxed text-slate-300 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 1. Ambient Cursor Glow Tracking
+    const spotlight = document.getElementById('cursor-spotlight');
+    window.addEventListener('mousemove', (e) => {
+      spotlight.style.setProperty('--x', `${e.clientX}px`);
+      spotlight.style.setProperty('--y', `${e.clientY}px`);
+    });
+
+    // 2. Interactive 3D Tilt on Hero Executive Dossier Card
+    const dossierCard = document.getElementById('dossier-card');
+    if (dossierCard) {
+      dossierCard.addEventListener('mousemove', (e) => {
+        const rect = dossierCard.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -6;
+        const rotateY = ((x - centerX) / centerX) * 6;
+        dossierCard.style.transform = `perspective(1000px) rotateX(rotateXdeg)rotateY({rotateY}deg)`;
+      });
+
+      dossierCard.addEventListener('mouseleave', () => {
+        dossierCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+      });
+    }
+
+    // 3. Subtle Animated Geometric Mesh & Fiscal Node Canvas in Hero
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function initCanvas() {
+      width = canvas.width = canvas.offsetWidth;
+      height = canvas.height = canvas.offsetHeight;
+      const count = Math.min(Math.floor((width * height) / 18000), 55);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        r: Math.random() * 1.8 + 0.8
+      }));
+    }
+
+    function drawCanvas() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Subtle architectural grid lines
+      ctx.strokeStyle = 'rgba(212, 175, 55, 0.04)';
+      ctx.lineWidth = 1;
+      const gridSize = 64;
+      for (let x = 0; x < width; x += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y < height; y += gridSize) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Connect fiscal data nodes
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(243, 208, 107, 0.45)';
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(212, 175, 55, ${0.14 * (1 - dist / 130)})`;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawCanvas);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    window.addEventListener('load', () => {
+      initCanvas();
+      drawCanvas();
+    });
+
+    // 4. Scroll Reveal Observer
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // 5. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // 6. Filterable Experience Timeline
+    function filterExperience(category) {
+      const tabs = document.querySelectorAll('.exp-tab');
+      const cards = document.querySelectorAll('.exp-card');
+
+      tabs.forEach(tab => {
+        if (tab.dataset.filter === category) {
+          tab.className = 'exp-tab rounded-xl px-4 py-2 text-xs sm:text-sm font-bold bg-gradient-to-r from-gold-400 to-gold-500 text-obsidian-950 shadow transition-all cursor-pointer';
+        } else {
+          tab.className = 'exp-tab rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer';
+        }
+      });
+
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 7. Interactive Modal Drawer (Awards & Inquiry Form)
+    const modalOverlay = document.getElementById('modal-overlay');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalMeta = document.getElementById('modal-meta');
+    const modalContent = document.getElementById('modal-content');
+
+    const achievementDetails = {
+      uitm: {
+        badge: 'SILVER AWARD • INTERNATIONAL COMPETITION',
+        title: 'International AccounTech Spark Innovathon (iASI) 2026',
+        subtitle: 'Faculty of Accountancy, Universiti Teknologi MARA (UiTM) Perlis Branch, Malaysia',
+        meta: '27 November 2026 • LEAD@ACCOUNTING 2026 Programme',
+        html: `
+          <p>Meraih penghargaan <strong class="text-white">Silver Award</strong> pada kompetisi inovasi akuntansi dan teknologi tingkat internasional yang diselenggarakan oleh UiTM Perlis Branch, Malaysia.</p>
+          <div class="rounded-2xl bg-obsidian-950/70 p-4 border border-white/10 space-y-1.5 text-xs">
+            <p class="font-mono text-gold-400 uppercase">Sorotan Kompetensi:</p>
+            <p>&bull; Perancangan solusi inovasi teknologi akuntansi &amp; kepatuhan pajak.</p>
+            <p>&bull; Penyampaian presentasi dan sesi tanya jawab dalam bahasa Inggris di hadapan panel juri internasional.</p>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <button onclick="closeModal()" class="rounded-xl bg-gold-500 px-5 py-2.5 text-xs font-bold text-obsidian-950 hover:bg-gold-400 transition-colors cursor-pointer">Tutup</button>
+          </div>
+        `
+      },
+      ikpi: {
+        badge: 'BEST OF FIVE • NATIONAL TAX QUIZ',
+        title: 'Lomba Cerdas Cermat Perpajakan Perguruan Tinggi se-Indonesia',
+        subtitle: 'Ikatan Konsultan Pajak Indonesia (IKPI)',
+        meta: '05 Agustus 2026 • No. Sertifikat: S-161/HUT-IKPI/61/LCC-PT/VIII/2026',
+        html: `
+          <p>Berhasil lolos sebagai peserta <strong class="text-white">Best of Five (5 Besar Nasional)</strong> dalam rangka Hari Ulang Tahun ke-61 Ikatan Konsultan Pajak Indonesia (IKPI).</p>
+          <div class="rounded-2xl bg-obsidian-950/70 p-4 border border-white/10 space-y-1.5 text-xs">
+            <p class="font-mono text-gold-400 uppercase">Sorotan Kompetensi:</p>
+            <p>&bull; Penguasaan cepat dan akurat atas aturan KUP, PPh, PPN, dan ketentuan perpajakan terbaru.</p>
+            <p>&bull; Ketajaman analisis kasus perhitungan fiskal secara tim dalam batas waktu ketat.</p>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <button onclick="closeModal()" class="rounded-xl bg-gold-500 px-5 py-2.5 text-xs font-bold text-obsidian-950 hover:bg-gold-400 transition-colors cursor-pointer">Tutup</button>
+          </div>
+        `
+      },
+      oftcs: {
+        badge: 'FINALIST • REGIONAL TAX OLYMPIAD',
+        title: 'Olimpiade Forum Tax Center Surabaya (OFTCS) 2026',
+        subtitle: 'Kanwil DJP Jawa Timur I, IKPI & Forum Tax Center Surabaya',
+        meta: '2026 • No. Sertifikat: KET-67/WPJ.11/2026',
+        html: `
+          <p>Mewakili Universitas Airlangga dalam <strong class="text-white">Tim Calon BKP</strong> dan berhasil melaju hingga babak final pada Olimpiade Forum Tax Center Surabaya 2026.</p>
+          <div class="rounded-2xl bg-obsidian-950/70 p-4 border border-white/10 space-y-1.5 text-xs">
+            <p class="font-mono text-gold-400 uppercase">Sorotan Kompetensi:</p>
+            <p>&bull; Penyelesaian studi kasus perpajakan komprehensif yang disusun bersama otoritas pajak (Kanwil DJP Jatim I).</p>
+            <p>&bull; Kolaborasi strategis tim dalam membedah soal kasus dan regulasi pajak.</p>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <button onclick="closeModal()" class="rounded-xl bg-gold-500 px-5 py-2.5 text-xs font-bold text-obsidian-950 hover:bg-gold-400 transition-colors cursor-pointer">Tutup</button>
+          </div>
+        `
+      },
+      mootcourt: {
+        badge: 'TAX COURT SIMULATION CASE STUDY',
+        title: 'Indonesian Tax Dispute Moot Court Competition (IMTAX) 2026',
+        subtitle: 'Politeknik Keuangan Negara STAN (PKN STAN)',
+        meta: '13 Juli 2026 • No. Sertifikat: SERT-823/PKN.1/2026',
+        html: `
+          <p>Mewakili Universitas Airlangga dalam simulasi persidangan sengketa pajak formal di lingkungan Pengadilan Pajak yang diselenggarakan oleh PKN STAN.</p>
+          <div class="rounded-2xl bg-obsidian-950/70 p-4 border border-white/10 space-y-1.5 text-xs">
+            <p class="font-mono text-gold-400 uppercase">Peran &amp; Kontribusi:</p>
+            <p>&bull; Analisis dasar hukum sengketa pajak berdasarkan UU KUP, UU Pengadilan Pajak, dan aturan material terkait.</p>
+            <p>&bull; Penyusunan berkas hukum tertulis (Surat Banding / Uraian Banding) dan penyampaian pledoi lisan di hadapan majelis hakim.</p>
+          </div>
+          <div class="pt-3 flex justify-end">
+            <button onclick="closeModal()" class="rounded-xl bg-gold-500 px-5 py-2.5 text-xs font-bold text-obsidian-950 hover:bg-gold-400 transition-colors cursor-pointer">Tutup</button>
+          </div>
+        `
+      }
+    };
+
+    function openDetailModal(key) {
+      const item = achievementDetails[key];
+      if (!item) return;
+      modalBadge.textContent = item.badge;
+      modalTitle.textContent = item.title;
+      modalSubtitle.textContent = item.subtitle;
+      modalMeta.textContent = item.meta;
+      modalContent.innerHTML = item.html;
+      modalOverlay.classList.remove('hidden');
+      modalOverlay.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function openInquiryModal() {
+      modalBadge.textContent = 'INQUIRY & KONEKSI PROFESIONAL';
+      modalTitle.textContent = 'Kirim Pesan ke Ismawan';
+      modalSubtitle.textContent = 'D3 Perpajakan • Universitas Airlangga';
+      modalMeta.textContent = 'Terbuka untuk Magang Perpajakan, Akuntansi & Proyek Riset';
+      modalContent.innerHTML = `
+        <form onsubmit="handleInquirySubmit(event)" class="space-y-3.5">
+          <div>
+            <label class="block font-mono text-[11px] uppercase text-slate-400 mb-1">Nama / Instansi</label>
+            <input type="text" id="inq-name" required placeholder="Contoh: Budi Santoso – HR Tax Consultant" class="w-full rounded-xl border border-white/15 bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase text-slate-400 mb-1">Topik Diskusi</label>
+            <select id="inq-topic" class="w-full rounded-xl border border-white/15 bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-white focus:border-gold-400 focus:outline-none">
+              <option value="Peluang Magang (Tax / Accounting Intern)">Peluang Magang (Tax / Accounting Intern)</option>
+              <option value="Kolaborasi Riset Kebijakan Pajak">Kolaborasi Riset Kebijakan Pajak</option>
+              <option value="Networking / Koneksi Profesional">Networking / Koneksi Profesional</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-mono text-[11px] uppercase text-slate-400 mb-1">Pesan Singkat</label>
+            <textarea id="inq-msg" rows="3" required placeholder="Tuliskan pesan atau detail peluang kolaborasi..." class="w-full rounded-xl border border-white/15 bg-obsidian-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-gold-400 focus:outline-none"></textarea>
+          </div>
+          <div class="pt-2 flex flex-wrap items-center justify-end gap-2.5">
+            <button type="button" onclick="closeModal()" class="rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:bg-white/5 cursor-pointer">Batal</button>
+            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-gold-500 px-5 py-2.5 text-xs font-bold text-obsidian-950 hover:brightness-110 cursor-pointer">
+              <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+              <span>Siapkan &amp; Salin Pesan</span>
+            </button>
+          </div>
+        </form>
+      `;
+      modalOverlay.classList.remove('hidden');
+      modalOverlay.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('inq-name').value.trim();
+      const topic = document.getElementById('inq-topic').value;
+      const msg = document.getElementById('inq-msg').value.trim();
+      const formatted = `Halo Ismawan,\n\nPerkenalkan saya ${name}.\nTopik: ${topic}\n\n${msg}`;
+      copyText(formatted, 'Draf pesan siap kirim berhasil disalin ke clipboard!');
+      closeModal();
+    }
+
+    function closeModal() {
+      modalOverlay.classList.add('hidden');
+      modalOverlay.classList.remove('flex');
+    }
+
+    modalOverlay.addEventListener('click', (e) => {
+      if (e.target === modalOverlay) closeModal();
+    });
+
+    // 8. Clipboard Helper (using execCommand for iFrame compatibility)
+    function copyText(text, successMessage) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage);
+      } catch (err) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function copyProfileSummary() {
+      const summary = `ISMAWAN — D3 Perpajakan, Universitas Airlangga\nFokus: Tax Compliance (KUP, PPh, PPN), Coretax, Fiscal Policy Research, Event & Project Management\nPrestasi: Silver Award iASI 2026 (UiTM Malaysia), Best of Five LCC Perpajakan IKPI, Finalist OFTCS 2026, IMTAX Moot Court PKN STAN\nOrganisasi & Riset: Research Assistant (Pajak Air Tanah Sidoarjo), HIMA D3 Perpajakan (Keilmuan), BEM UNAIR (Ekonomi Digital & Produk Kreatif), HIMALAYA`;
+      copyText(summary, 'Ringkasan profil eksekutif Ismawan berhasil disalin!');
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      }, 10);
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
+
